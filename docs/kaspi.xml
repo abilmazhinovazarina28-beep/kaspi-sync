@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kaspi_catalog date="2026-12-17 10:25" xmlns="kaspiShopping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="kaspiShopping http://kaspi.kz/kaspishopping.xsd">
+  <company>ВСТАВЬТЕ_НАЗВАНИЕ_МАГАЗИНА</company>
+  <merchantid>ВСТАВЬТЕ_ID_ПРОДАВЦА</merchantid>
+  <offers>
+    <offer sku="SKU-0001">
+      <model>Пример: органайзер для хранения 6 секций</model>
+      <brand>Без бренда</brand>
+      <availabilities>
+        <availability available="no" storeId="PP1" preOrder="7"/>
+      </availabilities>
+      <price>1</price>
+    </offer>
+    <offer sku="SKU-0002">
+      <model>Пример: кухонные весы электронные</model>
+      <brand>Без бренда</brand>
+      <availabilities>
+        <availability available="no" storeId="PP1" preOrder="7"/>
+      </availabilities>
+      <price>1</price>
+    </offer>
+  </offers>
+</kaspi_catalog>
