@@ -1,0 +1,32 @@
+{
+  "company_name": "ВСТАВЬТЕ_НАЗВАНИЕ_МАГАЗИНА",
+  "merchant_id": "ВСТАВЬТЕ_ID_ПРОДАВЦА",
+  "store_ids": ["PP1"],
+
+  "pricing": {
+    "percent_costs": 0.215,
+    "target_margin": 0.15,
+    "margin_no_competitors": 0.22,
+    "delivery_cost": 927,
+    "delivery_cost_over_10000": 1507,
+    "round_to": 10
+  },
+
+  "stock": {
+    "min_stock_to_sell": 20,
+    "min_stock_to_add": 50
+  },
+
+  "preorder_days": 7,
+
+  "wb": {
+    "currency": "kzt",
+    "dest": "-1257786",
+    "batch_size": 50
+  },
+
+  "safety": {
+    "max_hours_without_update": 4,
+    "max_price_jump": 0.15
+  }
+}
