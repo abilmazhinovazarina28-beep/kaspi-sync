@@ -1,0 +1,40 @@
+name: Заказы Kaspi -> Telegram
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"  # каждые 15 минут
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-write
+  cancel-in-progress: false
+
+jobs:
+  orders:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Проверить новые заказы
+        env:
+          KASPI_API_TOKEN: ${{ secrets.KASPI_API_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -z "$KASPI_API_TOKEN" ]; then echo "Токен Kaspi ещё не добавлен, пропускаю"; exit 0; fi
+          python scripts/orders.py
+      - name: Сохранить список обработанных заказов
+        run: |
+          git config user.name "orders-bot"
+          git config user.email "orders-bot@users.noreply.github.com"
+          [ -d data ] || exit 0
+          git add data
+          git diff --cached --quiet || git commit -m "Заказы $(date -u +'%Y-%m-%d %H:%M')"
+          git pull --rebase
+          git push
